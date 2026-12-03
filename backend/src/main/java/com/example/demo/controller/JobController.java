@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import java.util.List;
@@ -11,7 +12,10 @@ import com.example.demo.service.JobService;
 
 @RestController
 @RequestMapping("/api/jobs")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://job-portal-application-production-5d235828.up.railway.app"
+})
 public class JobController {
 
     @Autowired

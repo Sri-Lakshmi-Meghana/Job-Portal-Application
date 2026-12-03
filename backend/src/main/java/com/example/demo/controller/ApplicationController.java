@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import java.util.List;
@@ -10,7 +11,10 @@ import com.example.demo.service.ApplicationService;
 
 @RestController
 @RequestMapping("/api/applications")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://job-portal-application-production-5d235828.up.railway.app"
+})
 public class ApplicationController {
 
     @Autowired
@@ -40,7 +44,6 @@ public class ApplicationController {
             @PathVariable Long id,
             @RequestBody String status) {
 
-        // Remove unwanted quotation marks
         status = status.trim();
 
         if (status.startsWith("\"") && status.endsWith("\"")) {

@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import java.util.Map;
@@ -10,7 +11,10 @@ import com.example.demo.service.UserService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://job-portal-application-production-5d235828.up.railway.app"
+})
 public class AuthController {
 
     @Autowired
@@ -23,12 +27,11 @@ public class AuthController {
         User savedUser = userService.registerUser(user);
 
         return Map.of(
-            "message", "Registration successful!",
-            "id", savedUser.getId(),
-            "name", savedUser.getName(),
-            "email", savedUser.getEmail(),
-            "role", savedUser.getRole()
-        );
+                "message", "Registration successful!",
+                "id", savedUser.getId(),
+                "name", savedUser.getName(),
+                "email", savedUser.getEmail(),
+                "role", savedUser.getRole());
     }
 
     // Login API
@@ -36,16 +39,14 @@ public class AuthController {
     public Map<String, Object> loginUser(@RequestBody Map<String, String> loginData) {
 
         User user = userService.loginUser(
-            loginData.get("email"),
-            loginData.get("password")
-        );
+                loginData.get("email"),
+                loginData.get("password"));
 
         return Map.of(
-            "message", "Login successful!",
-            "id", user.getId(),
-            "name", user.getName(),
-            "email", user.getEmail(),
-            "role", user.getRole()
-        );
+                "message", "Login successful!",
+                "id", user.getId(),
+                "name", user.getName(),
+                "email", user.getEmail(),
+                "role", user.getRole());
     }
 }
