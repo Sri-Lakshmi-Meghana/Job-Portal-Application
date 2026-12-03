@@ -1,0 +1,67 @@
+.applications-container {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.applications-container h1 {
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.applications-container > p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.applications-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.application-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #198754;
+}
+
+.application-card h2 {
+  color: #198754;
+  margin-bottom: 15px;
+}
+
+.application-card p {
+  color: #555;
+  margin: 10px 0;
+}
+
+.delete-btn:hover {
+  background-color: #b02a37;
+}
+.application-status {
+  display: inline-block;
+  background-color: #d1e7dd;
+  color: #0f5132;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px;
+  margin-right: 20px;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 15px;
+  margin-left: 20px;
+  transition: background-color 0.3s;
+}

@@ -1,0 +1,101 @@
+
+.apply-container {
+  min-height: 85vh;
+  padding: 50px 20px;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.apply-container h1 {
+  color: #1e3a8a;
+  margin-bottom: 30px;
+}
+
+.selected-job {
+  max-width: 500px;
+  margin: 0 auto 25px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.selected-job h2 {
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.selected-job p {
+  color: #555;
+  margin: 8px 0;
+}
+
+.apply-form {
+  max-width: 500px;
+  margin: auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.apply-form input,
+.apply-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.apply-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.apply-form input:focus,
+.apply-form textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.apply-form button,
+.success-message button {
+  padding: 13px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.apply-form button:hover,
+.success-message button:hover {
+  background-color: #1d4ed8;
+}
+
+.success-message {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.success-message h2 {
+  color: #15803d;
+  margin-bottom: 15px;
+}
+
+.success-message p {
+  color: #555;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+

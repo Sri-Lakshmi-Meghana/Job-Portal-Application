@@ -1,0 +1,65 @@
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(120deg, #dbeafe, #eff6ff);
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: #1e3a8a;
+}
+
+.hero p {
+  margin: 20px 0 35px;
+  font-size: 18px;
+  color: #555;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-box input {
+  padding: 14px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-box button {
+  padding: 14px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.features {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.feature-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.feature-card {
+  width: 260px;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+  color: #2563eb;
+  margin-bottom: 12px;
+}
