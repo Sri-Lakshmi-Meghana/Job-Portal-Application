@@ -5,7 +5,15 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "applications")
+@Table(
+    name = "applications",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_user_job_application",
+            columnNames = {"user_id", "job_id"}
+        )
+    }
+)
 public class Application {
 
     @Id
@@ -16,18 +24,18 @@ public class Application {
 
     private Long jobId;
 
+    private String applicantName;
+
+    private String applicantEmail;
+
+    private String applicantPhone;
+
+    @Column(length = 2000)
     private String skills;
 
     private LocalDate appliedDate;
 
     private String status;
-
-    // Applicant details for API response only
-    @Transient
-    private String applicantName;
-
-    @Transient
-    private String applicantEmail;
 
     public Application() {
     }
@@ -56,6 +64,30 @@ public class Application {
         this.jobId = jobId;
     }
 
+    public String getApplicantName() {
+        return applicantName;
+    }
+
+    public void setApplicantName(String applicantName) {
+        this.applicantName = applicantName;
+    }
+
+    public String getApplicantEmail() {
+        return applicantEmail;
+    }
+
+    public void setApplicantEmail(String applicantEmail) {
+        this.applicantEmail = applicantEmail;
+    }
+
+    public String getApplicantPhone() {
+        return applicantPhone;
+    }
+
+    public void setApplicantPhone(String applicantPhone) {
+        this.applicantPhone = applicantPhone;
+    }
+
     public String getSkills() {
         return skills;
     }
@@ -78,21 +110,5 @@ public class Application {
 
     public void setStatus(String status) {
         this.status = status;
-    }
-
-    public String getApplicantName() {
-        return applicantName;
-    }
-
-    public void setApplicantName(String applicantName) {
-        this.applicantName = applicantName;
-    }
-
-    public String getApplicantEmail() {
-        return applicantEmail;
-    }
-
-    public void setApplicantEmail(String applicantEmail) {
-        this.applicantEmail = applicantEmail;
     }
 }

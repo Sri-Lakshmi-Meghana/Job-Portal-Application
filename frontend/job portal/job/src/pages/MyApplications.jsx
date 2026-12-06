@@ -12,7 +12,10 @@ function MyApplications() {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const user = JSON.parse(localStorage.getItem('user'));
+        // Get logged-in user from sessionStorage
+        const user = JSON.parse(
+          sessionStorage.getItem('user')
+        );
 
         if (!user || !user.id) {
           setError('Please login to view your applications.');
@@ -20,32 +23,40 @@ function MyApplications() {
         }
 
         // Fetch applications and jobs from backend
-        const [applicationResponse, jobResponse] = await Promise.all([
-          api.get(`/applications/user/${user.id}`),
-          api.get('/jobs')
-        ]);
+        const [applicationResponse, jobResponse] =
+          await Promise.all([
+            api.get(`/applications/user/${user.id}`),
+            api.get('/jobs')
+          ]);
 
-        // Match each application with its job details
-        const formattedApplications = applicationResponse.data.map(
-          (application) => {
+        // Match applications with job details
+        const formattedApplications =
+          applicationResponse.data.map((application) => {
             const job = jobResponse.data.find(
               (job) => job.id === application.jobId
             );
 
             return {
               ...application,
-              jobTitle: job ? job.title : 'Job no longer available',
-              company: job ? job.company : 'Not available',
-              location: job ? job.location : 'Not available'
+              jobTitle: job
+                ? job.title
+                : 'Job no longer available',
+              company: job
+                ? job.company
+                : 'Not available',
+              location: job
+                ? job.location
+                : 'Not available'
             };
-          }
-        );
+          });
 
         setApplications(formattedApplications);
 
       } catch (error) {
         console.error('Error fetching applications:', error);
-        setError('Unable to load applications. Please check the backend.');
+        setError(
+          'Unable to load applications. Please check the backend.'
+        );
       } finally {
         setLoading(false);
       }
@@ -54,6 +65,7 @@ function MyApplications() {
     fetchApplications();
   }, []);
 
+  // Delete application
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
       'Are you sure you want to delete this application?'
@@ -96,7 +108,10 @@ function MyApplications() {
           ) : (
             <div className="applications-list">
               {applications.map((application) => (
-                <div className="application-card" key={application.id}>
+                <div
+                  className="application-card"
+                  key={application.id}
+                >
                   <h2>{application.jobTitle}</h2>
 
                   <p>Company: {application.company}</p>
@@ -117,7 +132,9 @@ function MyApplications() {
 
                   <button
                     className="delete-btn"
-                    onClick={() => handleDelete(application.id)}
+                    onClick={() =>
+                      handleDelete(application.id)
+                    }
                   >
                     Delete
                   </button>

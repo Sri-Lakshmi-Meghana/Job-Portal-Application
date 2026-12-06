@@ -1,3 +1,4 @@
+
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -31,5 +32,15 @@ build/
 
 ### VS Code ###
 .vscode/
-**/application-local.properties
+
+# Crash logs
 *.log
+hs_err_pid*
+
+# Uploaded resumes and files
+uploads/
+
+# Local configuration and secrets
+application-local.properties
+.env
+.env.*

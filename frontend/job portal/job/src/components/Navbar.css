@@ -33,3 +33,37 @@
   padding: 10px 20px;
   border-radius: 6px;
 }
+
+
+.profile-icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.navbar-profile-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.navbar-profile-icon:hover {
+  background-color: #333;
+  transform: scale(1.05);
+}
+
+.navbar-profile-photo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #000;
+}

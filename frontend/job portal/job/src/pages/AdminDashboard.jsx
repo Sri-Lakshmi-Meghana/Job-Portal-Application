@@ -9,7 +9,7 @@ function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch all applications and jobs from backend
+  // Fetch applications, jobs and applicant resume details
   useEffect(() => {
     const fetchApplications = async () => {
       try {
@@ -18,19 +18,40 @@ function AdminDashboard() {
           api.get('/jobs')
         ]);
 
-        const formattedApplications = applicationResponse.data.map(
-          (application) => {
+        const formattedApplications = await Promise.all(
+          applicationResponse.data.map(async (application) => {
             const job = jobResponse.data.find(
-              (job) => job.id === application.jobId
+              (job) => String(job.id) === String(application.jobId)
             );
+
+            let resumePath = '';
+            let resumeFileName = '';
+
+            try {
+              const profileResponse = await api.get(
+                `/profile/applicant/${application.userId}`
+              );
+
+              resumePath = profileResponse.data.resumePath || '';
+              resumeFileName =
+                profileResponse.data.resumeFileName || 'Applicant Resume';
+
+            } catch (profileError) {
+              console.error(
+                `Unable to fetch profile for user ${application.userId}:`,
+                profileError
+              );
+            }
 
             return {
               ...application,
               jobTitle: job ? job.title : 'Job no longer available',
               company: job ? job.company : 'Not available',
-              location: job ? job.location : 'Not available'
+              location: job ? job.location : 'Not available',
+              resumePath,
+              resumeFileName
             };
-          }
+          })
         );
 
         setApplications(formattedApplications);
@@ -46,7 +67,52 @@ function AdminDashboard() {
     fetchApplications();
   }, []);
 
-  // Update application status in backend
+  // Securely view or download applicant resume
+  const handleResume = async (userId, fileName, action) => {
+    let newWindow = null;
+
+    try {
+      if (action === 'view') {
+        newWindow = window.open('', '_blank');
+
+        if (!newWindow) {
+          alert('Please allow pop-ups to view the resume.');
+          return;
+        }
+
+        newWindow.opener = null;
+      }
+
+      const response = await api.get(`/resumes/${userId}`, {
+        responseType: 'blob'
+      });
+
+      const fileURL = URL.createObjectURL(response.data);
+
+      if (action === 'view') {
+        newWindow.location.href = fileURL;
+      } else {
+        const link = document.createElement('a');
+        link.href = fileURL;
+        link.download = fileName || 'Applicant-Resume';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      setTimeout(() => URL.revokeObjectURL(fileURL), 60000);
+
+    } catch (error) {
+      if (newWindow) {
+        newWindow.close();
+      }
+
+      console.error('Resume access error:', error);
+      alert('Unable to access this resume. Please try again.');
+    }
+  };
+
+  // Update application status
   const handleStatusChange = async (id, newStatus) => {
     try {
       await api.put(`/applications/${id}/status`, newStatus, {
@@ -92,26 +158,91 @@ function AdminDashboard() {
             <div className="admin-applications">
               {applications.map((application) => (
                 <div className="admin-card" key={application.id}>
+
                   <h3>{application.jobTitle}</h3>
 
-                  <p>Company: {application.company}</p>
+                  <div className="applicant-details">
+                    <p>
+                      <strong>Company:</strong> {application.company}
+                    </p>
 
-                  <p>Location: {application.location}</p>
+                    <p>
+                      <strong>Location:</strong> {application.location}
+                    </p>
+
+                    <p>
+                      <strong>Full Name:</strong>{' '}
+                      {application.applicantName || 'Not available'}
+                    </p>
+
+                    <p>
+                      <strong>Email:</strong>{' '}
+                      {application.applicantEmail || 'Not available'}
+                    </p>
+
+                    <p>
+                      <strong>Phone Number:</strong>{' '}
+                      {application.applicantPhone || 'Not available'}
+                    </p>
+
+                    <p>
+                      <strong>Skills:</strong>{' '}
+                      {application.skills || 'Not available'}
+                    </p>
+
+                    <p>
+                      <strong>Applied:</strong>{' '}
+                      {application.appliedDate || 'Not available'}
+                    </p>
+                  </div>
+
+                  <hr />
+
+                  <h4>Applicant Resume</h4>
+
+                  {application.resumePath ? (
+                    <div className="resume-section">
+                      <p>{application.resumeFileName}</p>
+
+                      <div className="resume-actions">
+                        <button
+                          type="button"
+                          className="view-resume-btn"
+                          onClick={() =>
+                            handleResume(
+                              application.userId,
+                              application.resumeFileName,
+                              'view'
+                            )
+                          }
+                        >
+                          View Resume
+                        </button>
+
+                        <button
+                          type="button"
+                          className="download-resume-btn"
+                          onClick={() =>
+                            handleResume(
+                              application.userId,
+                              application.resumeFileName,
+                              'download'
+                            )
+                          }
+                        >
+                          Download Resume
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <p>Resume not uploaded by this applicant.</p>
+                  )}
+
+                  <hr />
 
                   <p>
-                    Applicant Name: {application.applicantName || 'Not available'}
-                  </p>
-
-                  <p>
-                    Applicant Email: {application.applicantEmail || 'Not available'}
-                  </p>
-
-                  <p>Skills: {application.skills}</p>
-
-                  <p>Applied Date: {application.appliedDate}</p>
-
-                  <p>
-                    Current Status: {application.status || 'Applied'}
+                    <strong>Current Status:</strong>{' '}
+                    {application.status || 'Applied'}
                   </p>
 
                   <label>Update Application Status:</label>
@@ -126,10 +257,10 @@ function AdminDashboard() {
                     }
                   >
                     <option value="Applied">Applied</option>
-                    <option value="Under Review">Under Review</option>
                     <option value="Shortlisted">Shortlisted</option>
                     <option value="Rejected">Rejected</option>
                   </select>
+
                 </div>
               ))}
             </div>

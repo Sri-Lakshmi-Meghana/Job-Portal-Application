@@ -11,46 +11,118 @@ function Apply() {
 
   const job = location.state?.job;
 
+  const user = JSON.parse(
+    sessionStorage.getItem('user') || 'null'
+  );
+
+  const [phone, setPhone] = useState('');
   const [skills, setSkills] = useState('');
+  const [resume, setResume] = useState(null);
   const [submitted, setSubmitted] = useState(false);
+  const [alreadyApplied, setAlreadyApplied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (skills.trim() === '') {
-      alert('Please enter your skills before submitting the application!');
+    if (!job?.id) {
+      setErrorMessage('Please select a job before applying.');
       return;
     }
 
-    // Get logged-in user details
-    const user = JSON.parse(localStorage.getItem('user'));
-
-    if (!user || !user.id) {
+    if (!user || !user.id || !sessionStorage.getItem('token')) {
       alert('Please login before applying!');
       navigate('/login');
       return;
     }
 
-    try {
-      // Send application to Spring Boot
-      const response = await api.post('/applications', {
-        userId: user.id,
-        jobId: job.id,
-        skills: skills
-      });
+    if (!phone.trim()) {
+      setErrorMessage('Please enter your phone number.');
+      return;
+    }
 
-      alert(response.data.message || 'Application submitted successfully!');
+    if (!skills.trim()) {
+      setErrorMessage('Please enter your skills.');
+      return;
+    }
+
+    if (!resume) {
+      setErrorMessage('Please upload your resume.');
+      return;
+    }
+
+    const fileName = resume.name.toLowerCase();
+
+    if (!fileName.endsWith('.pdf') && !fileName.endsWith('.docx')) {
+      setErrorMessage('Please upload a PDF or DOCX file.');
+      return;
+    }
+
+    if (resume.size > 5 * 1024 * 1024) {
+      setErrorMessage('Resume size must not exceed 5 MB.');
+      return;
+    }
+
+    setSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      // Step 1: Check whether the user already applied
+      const applicationResponse = await api.get(
+        `/applications/user/${user.id}`
+      );
+
+      const existingApplication = applicationResponse.data.find(
+        (application) =>
+          String(application.jobId) === String(job.id)
+      );
+
+      if (existingApplication) {
+        setAlreadyApplied(true);
+        return;
+      }
+
+      // Step 2: Upload resume
+      const formData = new FormData();
+      formData.append('file', resume);
+
+      await api.post(
+        `/profile/${user.id}/resume`,
+        formData
+      );
+
+      // Step 3: Submit application
+      await api.post('/applications', {
+        jobId: job.id,
+        applicantPhone: phone.trim(),
+        skills: skills.trim()
+      });
 
       setSubmitted(true);
 
     } catch (error) {
       console.error('Application error:', error);
 
-      if (error.response) {
-        alert('Application failed. Please try again.');
+      const status = error.response?.status;
+      const serverMessage =
+        error.response?.data?.message ||
+        error.response?.data?.detail ||
+        '';
+
+      if (
+        status === 409 ||
+        serverMessage.toLowerCase().includes('already applied')
+      ) {
+        setAlreadyApplied(true);
       } else {
-        alert('Cannot connect to the backend. Please check whether Spring Boot is running.');
+        setErrorMessage(
+          serverMessage || 'Application failed. Please try again.'
+        );
       }
+
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -71,35 +143,60 @@ function Apply() {
           <p>No job selected. Please select a job first.</p>
         )}
 
-        {submitted ? (
+        {/* Duplicate Application Message */}
+        {alreadyApplied ? (
+          <div className="success-message">
+            <h2>Application Already Submitted</h2>
+
+            <p>
+              You have already applied for this position.
+              You cannot submit another application for the same job.
+            </p>
+
+            <p>
+              You can track your application status in
+              My Applications.
+            </p>
+
+            <button onClick={() => navigate('/my-applications')}>
+              View My Applications
+            </button>
+          </div>
+        ) : submitted ? (
           <div className="success-message">
             <h2>Application Submitted Successfully!</h2>
+
             <p>
               Thank you for applying. Your application has been received.
             </p>
 
-            <button onClick={() => navigate('/jobs')}>
-              Explore More Jobs
+            <button onClick={() => navigate('/my-applications')}>
+              View My Applications
             </button>
           </div>
         ) : (
           job && (
             <form className="apply-form" onSubmit={handleSubmit}>
+
               <input
                 type="text"
-                placeholder="Enter your full name"
-                required
+                placeholder="Full Name"
+                value={user?.name || ''}
+                readOnly
               />
 
               <input
                 type="email"
-                placeholder="Enter your email"
-                required
+                placeholder="Email Address"
+                value={user?.email || ''}
+                readOnly
               />
 
               <input
                 type="tel"
-                placeholder="Enter your phone number"
+                placeholder="Phone Number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
                 required
               />
 
@@ -110,9 +207,34 @@ function Apply() {
                 required
               />
 
-              <button type="submit">
-                Submit Application
+              <label htmlFor="resume">
+                Upload Your Resume (PDF or DOCX)
+              </label>
+
+              <input
+                id="resume"
+                type="file"
+                accept=".pdf,.docx"
+                onChange={(e) =>
+                  setResume(e.target.files[0] || null)
+                }
+                required
+              />
+
+              {resume && (
+                <p>Selected Resume: {resume.name}</p>
+              )}
+
+              {errorMessage && (
+                <p className="application-error">
+                  {errorMessage}
+                </p>
+              )}
+
+              <button type="submit" disabled={submitting}>
+                {submitting ? 'Submitting...' : 'Submit Application'}
               </button>
+
             </form>
           )
         )}

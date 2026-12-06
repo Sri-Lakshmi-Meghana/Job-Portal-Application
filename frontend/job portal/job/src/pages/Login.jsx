@@ -26,22 +26,39 @@ function Login() {
         password
       });
 
-      // Store login status
-      localStorage.setItem('isLoggedIn', 'true');
+      const user = response.data;
 
-      // Store logged-in user details
-      localStorage.setItem('user', JSON.stringify(response.data));
+      // Prevent admin accounts from using normal user login
+      if (user.role !== 'USER') {
+        alert('Please use the Admin Login page.');
+        return;
+      }
 
-      // Update Navbar login status
+      // Verify JWT token
+      if (!user.token) {
+        throw new Error('JWT token was not received from the backend.');
+      }
+
+      // Clear previous admin session
+      sessionStorage.removeItem('adminLoggedIn');
+      sessionStorage.removeItem('admin');
+
+      // Clear previous profile photo
+      sessionStorage.removeItem('profilePhoto');
+
+      // Store user session and JWT token
+      sessionStorage.setItem('isLoggedIn', 'true');
+      sessionStorage.setItem('user', JSON.stringify(user));
+      sessionStorage.setItem('token', user.token);
+
+      // Update Navbar
       window.dispatchEvent(new Event('authChange'));
 
-      alert(response.data.message);
+      alert(user.message || 'Login successful!');
 
-      // Clear input fields
       setEmail('');
       setPassword('');
 
-      // Redirect to the previously selected job application
       if (location.state?.from === '/apply' && location.state?.job) {
         navigate('/apply', {
           state: { job: location.state.job },
@@ -53,9 +70,15 @@ function Login() {
 
     } catch (error) {
       if (error.response) {
-        alert(error.response.data.message || 'Invalid email or password!');
+        alert(
+          error.response.data.message ||
+          'Invalid email or password!'
+        );
       } else {
-        alert('Cannot connect to the backend. Please check whether Spring Boot is running.');
+        alert(
+          error.message ||
+          'Cannot connect to the backend. Please check whether Spring Boot is running.'
+        );
       }
     }
   };
@@ -87,11 +110,18 @@ function Login() {
               required
             />
 
+            <div className="forgot-password-link">
+              <Link to="/forgot-password">
+                Forgot Password?
+              </Link>
+            </div>
+
             <button type="submit">Login</button>
           </form>
 
           <p>
-            Don't have an account? <Link to="/register">Register here</Link>
+            Don't have an account?{' '}
+            <Link to="/register">Register here</Link>
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
@@ -16,15 +17,20 @@ public class Job {
 
     private String location;
 
-    @Column(length = 2000)
+    @Column(length = 5000)
     private String description;
 
     private String skills;
 
     private String salary;
 
+    private String experience;
+
+    // Default constructor
     public Job() {
     }
+
+    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -80,5 +86,13 @@ public class Job {
 
     public void setSalary(String salary) {
         this.salary = salary;
+    }
+
+    public String getExperience() {
+        return experience;
+    }
+
+    public void setExperience(String experience) {
+        this.experience = experience;
     }
 }

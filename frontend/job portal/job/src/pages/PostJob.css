@@ -1,0 +1,89 @@
+
+.post-job-container {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 25px 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.post-job-container h1 {
+  color: #198754;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.post-job-container > p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.post-job-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-job-form label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin: 12px 0 6px;
+}
+
+.post-job-form input,
+.post-job-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.post-job-form input:focus,
+.post-job-form textarea:focus {
+  border-color: #198754;
+}
+
+.post-job-form textarea {
+  resize: vertical;
+}
+
+.post-job-form button {
+  margin-top: 25px;
+  padding: 12px;
+  background: #198754;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.post-job-form button:hover {
+  background: #146c43;
+}
+
+.post-job-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.post-job-error {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .post-job-container {
+    margin: 20px 12px;
+    padding: 20px;
+  }
+}

@@ -1,10 +1,14 @@
+
 import { Navigate } from 'react-router-dom';
 
 function AdminProtectedRoute({ children }) {
   const isAdminLoggedIn =
-    localStorage.getItem('adminLoggedIn') === 'true';
+    sessionStorage.getItem('adminLoggedIn') === 'true';
 
-  if (!isAdminLoggedIn) {
+  const isUserLoggedIn =
+    sessionStorage.getItem('isLoggedIn') === 'true';
+
+  if (!isAdminLoggedIn || isUserLoggedIn) {
     return <Navigate to="/admin-login" replace />;
   }
 

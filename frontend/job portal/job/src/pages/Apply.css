@@ -1,55 +1,84 @@
 
 .apply-container {
   min-height: 85vh;
-  padding: 50px 20px;
+  padding: 40px 20px 60px;
   background-color: #f8fafc;
   text-align: center;
 }
 
 .apply-container h1 {
   color: #1e3a8a;
-  margin-bottom: 30px;
+  font-size: 30px;
+  margin-bottom: 25px;
 }
 
+/* Selected Job Details */
 .selected-job {
   max-width: 500px;
-  margin: 0 auto 25px;
-  padding: 20px;
-  background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  margin: 0 auto 22px;
+  padding: 22px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
 }
 
 .selected-job h2 {
   color: #2563eb;
-  margin-bottom: 10px;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
 .selected-job p {
   color: #555;
+  font-size: 15px;
   margin: 8px 0;
 }
 
+/* Application Form */
 .apply-form {
   max-width: 500px;
   margin: auto;
-  padding: 30px;
-  background-color: white;
+  padding: 28px;
+  background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
+  text-align: left;
 }
 
 .apply-form input,
 .apply-form textarea {
   width: 100%;
-  padding: 13px;
+  padding: 13px 14px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
+  font-family: Arial, sans-serif;
   font-size: 15px;
+  color: #333;
   box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.apply-form input::placeholder,
+.apply-form textarea::placeholder {
+  color: #777;
+}
+
+.apply-form input:focus,
+.apply-form textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.apply-form input[readonly] {
+  background-color: #f8fafc;
+  color: #555;
+  cursor: default;
 }
 
 .apply-form textarea {
@@ -57,12 +86,46 @@
   resize: vertical;
 }
 
-.apply-form input:focus,
-.apply-form textarea:focus {
-  outline: none;
-  border-color: #2563eb;
+/* Resume Upload Label */
+.apply-form label {
+  color: #1e3a8a;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: -8px;
 }
 
+/* Centered Choose File Button */
+.apply-form input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.apply-form input[type="file"]::file-selector-button {
+  display: block;
+  margin: 0 auto 8px;
+  padding: 10px 20px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.apply-form input[type="file"]::file-selector-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Submit Button */
 .apply-form button,
 .success-message button {
   padding: 13px;
@@ -71,7 +134,9 @@
   border: none;
   border-radius: 6px;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .apply-form button:hover,
@@ -79,6 +144,20 @@
   background-color: #1d4ed8;
 }
 
+.apply-form button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Selected Resume Name */
+.apply-form p {
+  color: #555;
+  font-size: 13px;
+  margin: -5px 0;
+  overflow-wrap: anywhere;
+}
+
+/* Success Message */
 .success-message {
   max-width: 500px;
   margin: 30px auto;
@@ -99,3 +178,30 @@
   margin-bottom: 20px;
 }
 
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .apply-container {
+    padding: 30px 15px;
+  }
+
+  .apply-container h1 {
+    font-size: 25px;
+  }
+
+  .selected-job {
+    padding: 18px;
+  }
+
+  .apply-form {
+    padding: 20px;
+  }
+}
+.application-error {
+  color: #dc2626 !important;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px !important;
+  margin: 0 !important;
+}

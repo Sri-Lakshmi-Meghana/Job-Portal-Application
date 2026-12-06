@@ -1,3 +1,4 @@
+
 package com.example.demo.service;
 
 import org.springframework.stereotype.Service;
@@ -16,7 +17,7 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    // Register user
+    // Register normal user
     public User registerUser(User user) {
 
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
@@ -24,12 +25,27 @@ public class UserService {
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        // Public registration always creates USER
         user.setRole("USER");
 
         return userRepository.save(user);
     }
 
-    // Login user
+    // Create admin account through controlled setup
+    public User createAdmin(User user) {
+
+        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+            throw new RuntimeException("Email already registered!");
+        }
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRole("ADMIN");
+
+        return userRepository.save(user);
+    }
+
+    // Login user or admin
     public User loginUser(String email, String password) {
 
         User user = userRepository.findByEmail(email)

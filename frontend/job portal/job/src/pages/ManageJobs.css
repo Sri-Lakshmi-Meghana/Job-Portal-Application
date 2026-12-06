@@ -1,0 +1,96 @@
+
+.manage-jobs-container {
+  padding: 50px 7%;
+  min-height: 85vh;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.manage-jobs-container h1 {
+  color: #1e3a8a;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.manage-jobs-container > p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.manage-jobs-container .job-list {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.manage-jobs-container .job-card {
+  width: 300px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.manage-jobs-container .job-card:hover {
+  transform: translateY(-5px);
+}
+
+.manage-jobs-container .company-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.manage-jobs-container .company-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  padding: 5px;
+  background-color: white;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.manage-jobs-container .company-info h2 {
+  color: #2563eb;
+  font-size: 19px;
+  margin: 0;
+}
+
+.manage-jobs-container .job-card p {
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 14px;
+}
+
+.manage-delete-btn {
+  margin-top: 10px;
+  padding: 11px 20px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.manage-delete-btn:hover {
+  background-color: #bb2d3b;
+}
+
+@media (max-width: 600px) {
+  .manage-jobs-container {
+    padding: 35px 5%;
+  }
+
+  .manage-jobs-container .job-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}

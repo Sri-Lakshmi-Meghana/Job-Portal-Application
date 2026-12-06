@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../api/api';
 import './AdminLogin.css';
 
 function AdminLogin() {
@@ -9,18 +10,60 @@ function AdminLogin() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Demo admin credentials
-    if (
-      email === 'meghana@gmail.com' &&
-      password === 'Admin@123'
-    ) {
-      localStorage.setItem('adminLoggedIn', 'true');
-      navigate('/admin');
-    } else {
-      alert('Invalid Admin Email or Password!');
+    try {
+      const response = await api.post('/auth/login', {
+        email,
+        password
+      });
+
+      const user = response.data;
+
+      // Allow only ADMIN accounts
+      if (user.role !== 'ADMIN') {
+        alert('Access denied! Admin account required.');
+        return;
+      }
+
+      // Verify JWT token
+      if (!user.token) {
+        throw new Error('JWT token was not received from the backend.');
+      }
+
+      // Clear previous user session
+      sessionStorage.removeItem('user');
+      sessionStorage.removeItem('isLoggedIn');
+      sessionStorage.removeItem('profilePhoto');
+
+      // Store admin session and JWT token
+      sessionStorage.setItem('adminLoggedIn', 'true');
+      sessionStorage.setItem('admin', JSON.stringify(user));
+      sessionStorage.setItem('token', user.token);
+
+      // Update Navbar
+      window.dispatchEvent(new Event('authChange'));
+
+      alert('Admin login successful!');
+
+      setEmail('');
+      setPassword('');
+
+      navigate('/admin', { replace: true });
+
+    } catch (error) {
+      if (error.response) {
+        alert(
+          error.response.data.message ||
+          'Invalid admin email or password!'
+        );
+      } else {
+        alert(
+          error.message ||
+          'Cannot connect to backend. Check whether Spring Boot is running.'
+        );
+      }
     }
   };
 
